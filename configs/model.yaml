@@ -1,0 +1,80 @@
+# Model hyperparameters and training configuration
+
+# Data settings
+data:
+  train_dir: "./data/processed/train"
+  val_dir: "./data/processed/val"
+  data_root: "./data"
+  reference_frame: null  # "lagrangian" or "eulerian"
+  geometry_field: "topo"
+  image_size: 96
+  curve_length: 51  # Number of points in stress curve (matches stress_strain_data.csv)
+  batch_size: 16
+  num_workers: 4
+  # Fixed physical stress bounds for normalization (material-dependent)
+  # Set to null to use global min/max from training data
+  stress_bounds: null  # e.g., [-100.0, 0.0] for compression in MPa
+  
+# Model architecture
+model:
+  # UNet settings
+  unet:
+    in_channels: 1
+    out_channels: 1
+    dim: 64
+    dim_mults: [1, 2, 4, 8]
+    groups: 8
+    attn_resolutions: [16, 8]
+  
+  # Curve encoder settings
+  curve_encoder:
+    hidden_dims: [32, 64, 128, 256]
+    output_dim: 512
+    dropout: 0.1
+    use_attention: true
+    variant: "standard"  # "standard" or "variational"
+  
+  # Diffusion settings
+  diffusion:
+    timesteps: 1000
+    schedule: "cosine"
+    objective: "epsilon"  # "epsilon" or "v"
+    clip_denoised: true
+    loss_type: "l1"
+    use_dynamic_thres: true
+    dynamic_thres_percentile: 0.9
+
+# Training settings
+training:
+  epochs: 500
+  learning_rate: 1.0e-4
+  weight_decay: 1.0e-6
+  gradient_clip: 1.0
+  ema_decay: 0.9999
+  null_cond_prob: 0.1
+  save_every: 10
+  eval_every: 10
+
+# Sampling settings
+sampling:
+  use_ddim: true
+  ddim_steps: 50
+  guidance_scale: 5.0  # classifier-free guidance weight
+  samples_per_target: 10
+
+# Logging
+logging:
+  project: "voronoi-diffusion"
+  entity: null  # Your W&B entity
+  use_wandb: true
+  log_images_every: 100
+
+# Hardware
+hardware:
+  mixed_precision: "fp16"
+  compile: false  # torch.compile (requires PyTorch 2.0+)
+  
+# Checkpointing  
+checkpoint:
+  save_dir: "./runs"
+  resume_from: null

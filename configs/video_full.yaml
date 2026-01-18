@@ -1,0 +1,40 @@
+# Full ETHZ run (single-step sanity) for 3D diffusion
+
+run:
+  name: "ethz_3d_full"
+  results_dir: "./runs"
+  load_step: null
+  train_steps: 1
+  save_every: 100
+  num_preds: 1
+  guidance_scale: 5.0
+  eval_targets: "./data/target_responses.csv"
+  log: false
+  wandb_username: null
+
+data:
+  data_root: "./data"
+  reference_frame: "eulerian"
+  image_size: 96
+  num_frames: 11
+
+model:
+  batch_size: 2
+  learning_rate: 1.0e-4
+  selected_channels: [0, 1, 2, 3]
+  train_timesteps: 256
+  sampling_timesteps: 20
+  use_dynamic_thres: true
+  padding_mode: "zeros"
+  unet_dim: 32
+  unet_attn_dim_head: 16
+  unet_attn_heads: 4
+  unet_resnet_groups: 4
+  unet_cond_attention: "self-stacked"
+  unet_cond_to_time: "add"
+  unet_temporal_att_cond: true
+  unet_use_sparse_linear_attn: true
+  per_frame_cond: true
+  unet_cond_att_GRU: false
+  unet_cond_attention_tokens: 16
+  null_cond_prob: 0.1

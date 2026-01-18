@@ -1,0 +1,37 @@
+# Requirements for Voronoi Inverse Design project
+
+# Core ML
+torch>=2.0.1
+torchvision>=0.15.0
+einops>=0.6.1
+einops-exts>=0.0.4
+rotary-embedding-torch>=0.2.3
+
+# Training infrastructure
+accelerate>=0.19.0
+wandb>=0.15.2
+
+# Data processing
+numpy>=1.24.0
+scipy>=1.10.0
+pandas>=2.0.0
+
+# Geometry & CAD
+ezdxf>=1.0.0
+shapely>=2.0.0
+
+# Visualization
+matplotlib>=3.8.0
+pillow>=10.0.1
+imageio>=2.28.1
+
+# Utilities
+tqdm>=4.65.0
+pyyaml>=6.0
+networkx>=2.8.4
+
+# Testing
+pytest>=7.0.0
+
+# Optional: Abaqus scripting (install separately)
+# abqpy>=2020.0.0
